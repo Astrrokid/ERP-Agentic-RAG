@@ -8,7 +8,8 @@ ENV PORT=8000
 
 COPY requirements.txt .
 
-RUN uv add -r requirements.txt
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
