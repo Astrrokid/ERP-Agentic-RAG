@@ -52,7 +52,7 @@ run.py                   Local development server entry point
 
 ## Requirements
 
-- Python 3.14 or newer
+- Python 3.13 or newer
 - A [Groq API key](https://console.groq.com/keys)
 - A Jina API key
 - A Pinecone API key and Pinecone account
@@ -119,7 +119,7 @@ Build command: pip install -r requirements.txt
 Start command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
 ```
 
-Render reads Python `3.14` from `.python-version`. The app also supports Docker; the Dockerfile uses Python 3.14 and listens on `PORT`.
+Render reads Python `3.13` from `.python-version`. The app also supports Docker; the Dockerfile uses Python 3.13 and listens on `PORT`. Python 3.13 is required by the pinned `langchain-pinecone` release, which does not support Python 3.14.
 
 Render's free web services sleep after 15 minutes without requests and can take about a minute to wake up. Their local filesystem is temporary: uploaded file copies and the SQLite audit database can be lost on a restart or redeploy. The searchable vectors are stored separately in Pinecone. See Render's [free instance limits](https://render.com/docs/free) and [Python version settings](https://render.com/docs/python-version).
 
