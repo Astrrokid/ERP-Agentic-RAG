@@ -105,12 +105,14 @@ Open the help desk at <http://127.0.0.1:8000>. The interactive API documentation
 
 ## Deploy to Render
 
+The deployed help desk is available at [https://erp-agentic-rag.onrender.com/](https://erp-agentic-rag.onrender.com/).
+
 The repository includes a `render.yaml` Blueprint for a Render web service. It uses the Python version in `.python-version`, installs `requirements.txt`, starts Uvicorn on Render's assigned `$PORT`, and checks `/api/health`.
 
 1. Push the project to GitHub without committing `.env` or other secret files.
 2. In Render, choose **New → Blueprint**, connect the repository, and use `render.yaml`.
 3. Enter values for `GROQ_API_KEY`, `JINA_API_KEY`, `PINECONE_API_KEY`, and a strong `ADMIN_API_KEY` when Render prompts you. Never put real keys in `render.yaml` or Git.
-4. Deploy. When it is ready, open the service's `onrender.com` URL and upload the Marasoft Pay documents through **Upload a guide**.
+4. Deploy. Open the [live help desk](https://erp-agentic-rag.onrender.com/) and upload the Marasoft Pay documents through **Upload a guide**.
 
 If creating the service manually instead of using the Blueprint, select the **Python** runtime and use:
 
