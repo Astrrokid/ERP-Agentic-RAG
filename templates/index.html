@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#192cd1" />
+  <title>Marasoft Pay | ERP Help Desk</title>
+  <meta property="og:title" content="Marasoft Pay ERP Help Desk" />
+  <meta property="og:description" content="Practical help for Marasoft Pay ERP operations." />
+  <meta property="og:image" content="{{ request.base_url }}static/images/marasoft-pay-social-blue.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{{ request.base_url }}static/images/marasoft-pay-cover.png" />
+  <link rel="icon" type="image/png" href="/static/images/marasoft-pay-icon.png?v=brand-kit-1" />
+  <link rel="stylesheet" href="/static/css/styles.css?v=help-desk-refresh-1" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand-lockup" href="/" aria-label="Marasoft Pay home">
+      <img src="/static/images/marasoft-pay-logo-blue.png" alt="Marasoft Pay" />
+    </a>
+    <span class="header-divider" aria-hidden="true"></span>
+    <div class="product-name">
+      <span>BUSINESS OPERATIONS</span>
+      <strong>ERP Help Desk</strong>
+    </div>
+    <div class="header-spacer"></div>
+    <div class="service-status"><span class="status-dot"></span>Guide search available</div>
+    <button class="header-action" type="button" data-open-upload>Upload a guide</button>
+  </header>
+
+  <main class="page-layout">
+    <section class="help-workspace" aria-labelledby="pageTitle">
+      <div class="page-intro">
+        <div>
+          <p class="eyebrow">MARASOFT PAY ERP</p>
+          <h1 id="pageTitle">Find the right steps for your work.</h1>
+          <p class="intro-copy">Get practical guidance for bills, inventory, reservations, payments, and more.</p>
+        </div>
+        <img class="cover-art" src="/static/images/marasoft-pay-cover.png" alt="Marasoft Pay" />
+      </div>
+
+      <section class="quick-help" aria-labelledby="quickHelpTitle">
+        <div class="section-heading">
+          <div>
+            <h2 id="quickHelpTitle">Common tasks</h2>
+            <p>Choose a topic to get started.</p>
+          </div>
+          <span class="section-note">ERP guides</span>
+        </div>
+        <div class="task-grid">
+          <button class="task-card example" type="button" data-question="How do I open a new bill for a sales point?">
+            <span class="task-number">01</span>
+            <span class="task-copy"><strong>Orders &amp; bills</strong><small>Create and manage bills</small></span>
+            <span class="task-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+          <button class="task-card example" type="button" data-question="How do I request ingredients from the main store?">
+            <span class="task-number">02</span>
+            <span class="task-copy"><strong>Stock &amp; ingredients</strong><small>Check or request inventory</small></span>
+            <span class="task-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+          <button class="task-card example" type="button" data-question="How can I record split payments for a reservation?">
+            <span class="task-number">03</span>
+            <span class="task-copy"><strong>Reservations &amp; payments</strong><small>Manage bookings and payments</small></span>
+            <span class="task-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+          <button class="task-card example" type="button" data-question="How do I create a new item and assign it to a department?">
+            <span class="task-number">04</span>
+            <span class="task-copy"><strong>Items &amp; departments</strong><small>Set up items and categories</small></span>
+            <span class="task-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="conversation-section" aria-labelledby="conversationTitle">
+        <div class="section-heading conversation-heading">
+          <div>
+            <h2 id="conversationTitle">Your support session</h2>
+            <p>Ask a question or select one of the common tasks above.</p>
+          </div>
+          <span id="requestStatus" class="request-status" aria-live="polite"></span>
+        </div>
+        <section id="chat" class="conversation" aria-live="polite">
+          <div class="welcome-card">
+            <img src="/static/images/marasoft-pay-icon.png" alt="" />
+            <div>
+              <strong>Welcome to ERP Help Desk</strong>
+              <p>Tell us what you&rsquo;re trying to do in Marasoft Pay ERP. Include the screen or module name for more specific steps.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="composer-wrap" aria-label="Ask a support question">
+        <form id="chatForm" class="composer">
+          <label class="visually-hidden" for="question">Your ERP question</label>
+          <textarea id="question" rows="2" placeholder="For example: How do I merge two bills?" required></textarea>
+          <button type="submit" class="send-btn">Find steps <span aria-hidden="true">&rarr;</span></button>
+        </form>
+        <div class="composer-note"><span>Enter to submit</span><span>Shift + Enter for a new line</span></div>
+      </section>
+    </section>
+
+    <aside class="reference-panel" aria-label="ERP help information">
+      <div class="reference-card">
+        <h2>ERP areas</h2>
+        <ul class="module-list">
+          <li><span class="module-mark">01</span>Orders and bills</li>
+          <li><span class="module-mark">02</span>Items and departments</li>
+          <li><span class="module-mark">03</span>Store inventory</li>
+          <li><span class="module-mark">04</span>Expenses and purchases</li>
+          <li><span class="module-mark">05</span>Reservations and guests</li>
+          <li><span class="module-mark">06</span>Customer profiles</li>
+        </ul>
+      </div>
+
+      <div class="reference-card tip-card">
+        <span class="tip-label">HELPFUL TIP</span>
+        <h2>Share a little context</h2>
+        <p>Mention the page you&rsquo;re on, the item or bill involved, and what you expected to happen.</p>
+      </div>
+
+      <div class="guide-card">
+        <img src="/static/images/marasoft-pay-icon.png" alt="" />
+        <h2>Have an updated guide?</h2>
+        <p>Add a current manual or operations document to the help library.</p>
+        <button type="button" class="guide-action" data-open-upload>Upload a guide</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="uploadModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">ERP HELP LIBRARY</span>
+          <h2 id="uploadTitle">Add a guide</h2>
+        </div>
+        <button id="closeUpload" class="close-button" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="muted">Upload a Marasoft Pay ERP manual or an internal operations guide.</p>
+      <label class="field-label" for="adminKey">Admin key</label>
+      <input id="adminKey" type="password" placeholder="Enter your admin key" autocomplete="current-password" />
+      <label class="field-label" for="fileInput">Document</label>
+      <input id="fileInput" type="file" accept=".pdf,.txt,.md,.docx" />
+      <button id="uploadBtn" class="send-btn full" type="button">Add to help library</button>
+      <div id="uploadStatus" class="upload-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js?v=help-desk-refresh-1"></script>
+</body>
+</html>
