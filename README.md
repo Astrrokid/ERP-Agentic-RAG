@@ -45,6 +45,8 @@ static/                  Brand images, CSS, fonts, and browser JavaScript
 templates/index.html     Marasoft Pay ERP Help Desk page
 uploads/                 Documents uploaded through the help desk
 ingest_sample_kb.py      Indexes files from data/sample_kb/
+render.yaml              Render web service configuration
+Dockerfile               Docker deployment image
 run.py                   Local development server entry point
 ```
 
@@ -54,7 +56,7 @@ run.py                   Local development server entry point
 - A [Groq API key](https://console.groq.com/keys)
 - A Jina API key
 - A Pinecone API key and Pinecone account
-- [uv](https://docs.astral.sh/uv/) for dependency and environment management
+- [uv](https://docs.astral.sh/uv/) for local dependency and environment management
 
 ## Setup on Windows PowerShell
 
@@ -100,6 +102,26 @@ uv run run.py
 ```
 
 Open the help desk at <http://127.0.0.1:8000>. The interactive API documentation is at <http://127.0.0.1:8000/docs>.
+
+## Deploy to Render
+
+The repository includes a `render.yaml` Blueprint for a Render web service. It uses the Python version in `.python-version`, installs `requirements.txt`, starts Uvicorn on Render's assigned `$PORT`, and checks `/api/health`.
+
+1. Push the project to GitHub without committing `.env` or other secret files.
+2. In Render, choose **New → Blueprint**, connect the repository, and use `render.yaml`.
+3. Enter values for `GROQ_API_KEY`, `JINA_API_KEY`, `PINECONE_API_KEY`, and a strong `ADMIN_API_KEY` when Render prompts you. Never put real keys in `render.yaml` or Git.
+4. Deploy. When it is ready, open the service's `onrender.com` URL and upload the Marasoft Pay documents through **Upload a guide**.
+
+If creating the service manually instead of using the Blueprint, select the **Python** runtime and use:
+
+```text
+Build command: pip install -r requirements.txt
+Start command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```
+
+Render reads Python `3.14` from `.python-version`. The app also supports Docker; the Dockerfile uses Python 3.14 and listens on `PORT`.
+
+Render's free web services sleep after 15 minutes without requests and can take about a minute to wake up. Their local filesystem is temporary: uploaded file copies and the SQLite audit database can be lost on a restart or redeploy. The searchable vectors are stored separately in Pinecone. See Render's [free instance limits](https://render.com/docs/free) and [Python version settings](https://render.com/docs/python-version).
 
 ## API endpoints
 

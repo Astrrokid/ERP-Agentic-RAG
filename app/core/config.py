@@ -8,7 +8,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 class Settings(BaseSettings):
-    app_name: str = "Enterprise IT support Agentic RAG Copilot"
+    app_name: str = "Marasoft Pay ERP Help Desk"
     app_env: str = "development"
     jina_api_key: str = ""
     openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
